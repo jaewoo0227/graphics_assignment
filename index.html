@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>2D Brick Breaker</title>
+
+<!-- 정점 셰이더 -->
+<script id="vertex-shader" type="x-shader/x-vertex">
+attribute vec2 vPosition;                      // 정점 좌표
+uniform vec2 uTranslation;                     // 이동 벡터
+uniform vec2 uScale;                           // 크기 비율
+
+void main()
+{
+    gl_Position = vec4(vPosition * uScale + uTranslation, 0.0, 1.0);        // 최종 클립 좌표 계산
+}
+</script>
+
+<!-- 단편 셰이더 -->
+<script id="fragment-shader" type="x-shader/x-fragment">
+precision mediump float;                       // 부동소수점 연산의 정밀도 설정
+uniform vec4 uColor;                           // 도형 색상
+
+void main()
+{
+    gl_FragColor = uColor;                     // 최종 픽셀 색상 출력
+}
+</script>
+
+<script src="webgl-utils.js"></script>
+<script src="initShaders.js"></script>
+<script src="MV.js"></script>
+<script src="break.js"></script>
+</head>
+
+<body>
+<canvas id="gl-canvas" width="760" height="520">
+Oops ... your browser doesn't support the HTML5 canvas element
+</canvas>
+
+<br>
+<!-- 제어 버튼 -->
+<button id="startBtn">게임 시작</button>
+<button id="pauseBtn">일시 정지</button>
+<button id="restartBtn">재시작</button>
+
+<!-- 게임 상태 및 조작 안내 -->
+<div>
+    점수: <span id="score">0</span> |
+    남은 벽돌: <span id="remaining">0</span> |
+    목숨: <span id="lives">3</span>
+</div>
+<div id="message">게임 시작 버튼을 누르세요.</div>
+<div>조작: 방향키 또는 A / D, 마우스 이동</div>
+</body>
+</html>
